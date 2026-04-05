@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar App</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with month navigation -->
+        <header class="calendar-header">
+            <button id="prev-month" class="nav-btn" aria-label="Previous month">&lsaquo;</button>
+            <h1 id="month-title">April 2026</h1>
+            <button id="next-month" class="nav-btn" aria-label="Next month">&rsaquo;</button>
+        </header>
+
+        <!-- Day-of-week headers -->
+        <div class="day-headers">
+            <div class="day-header">Sun</div>
+            <div class="day-header">Mon</div>
+            <div class="day-header">Tue</div>
+            <div class="day-header">Wed</div>
+            <div class="day-header">Thu</div>
+            <div class="day-header">Fri</div>
+            <div class="day-header">Sat</div>
+        </div>
+
+        <!-- Calendar grid -->
+        <div id="calendar-grid" class="calendar-grid"></div>
+    </div>
+
+    <!-- Event Modal (hidden by default) -->
+    <div id="event-modal" class="modal-overlay" hidden>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Event</h2>
+                <button id="modal-close" class="modal-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <form id="event-form" novalidate>
+                <div class="form-group">
+                    <label for="event-title">Title <span class="required">*</span></label>
+                    <input type="text" id="event-title" maxlength="100" required placeholder="Event title">
+                </div>
+                <div class="form-group">
+                    <label for="event-date">Date <span class="required">*</span></label>
+                    <input type="date" id="event-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="event-time">Time</label>
+                    <input type="time" id="event-time">
+                </div>
+                <div class="form-group">
+                    <label for="event-description">Description</label>
+                    <textarea id="event-description" maxlength="500" rows="3" placeholder="Event description"></textarea>
+                </div>
+                <div id="form-errors" class="form-errors" hidden></div>
+                <div class="modal-actions">
+                    <button type="button" id="delete-event-btn" class="btn btn-danger" hidden>Delete</button>
+                    <div class="modal-actions-right">
+                        <button type="button" id="cancel-btn" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts (ES modules) -->
+    <script type="module" src="events/events.js"></script>
+</body>
+</html>

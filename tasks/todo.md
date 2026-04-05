@@ -12,24 +12,23 @@
 ---
 
 ## Step 1: HTML Skeleton + CSS Foundation
-- [ ] Create `index.html` with semantic HTML (header, calendar grid container, hidden modal)
-- [ ] Create `css/styles.css` with CSS reset, 7-column grid layout, color scheme
-- [ ] Add responsive breakpoints (desktop, tablet, mobile)
+- [x] Create `index.html` with semantic HTML (header, calendar grid container, hidden modal)
+- [x] Create `css/styles.css` with CSS reset, 7-column grid layout, color scheme
+- [x] Add responsive breakpoints (desktop, tablet, mobile)
 - [ ] Commit
 
 **Acceptance Criteria:**
 - Opening `index.html` shows a styled page with header, empty grid area, hidden modal
 - Page is responsive - grid columns adapt on smaller screens
-- No JavaScript yet, just static structure
 
 ---
 
 ## Step 2: Date Utilities
-- [ ] Create `utils/date-utils.js`
-- [ ] Implement `getMonthData(year, month)` - returns first day, total days, month name, year
-- [ ] Implement `formatDate(year, month, day)` - returns `YYYY-MM-DD`
-- [ ] Implement `parseDate(dateString)` - parses `YYYY-MM-DD` to components
-- [ ] Implement `getToday()` - returns today's date components
+- [x] Create `utils/date-utils.js`
+- [x] Implement `getMonthData(year, month)` - returns first day, total days, month name, year
+- [x] Implement `formatDate(year, month, day)` - returns `YYYY-MM-DD`
+- [x] Implement `parseDate(dateString)` - parses `YYYY-MM-DD` to components
+- [x] Implement `getToday()` - returns today's date components
 - [ ] Commit
 
 **Acceptance Criteria:**
@@ -40,12 +39,12 @@
 ---
 
 ## Step 3: Calendar Month Grid Rendering
-- [ ] Create `calendar/calendar.js`
-- [ ] Render 7-column grid with day-of-week headers (Sun-Sat)
-- [ ] Render day cells for the month with padding for empty cells
-- [ ] Implement `navigateMonth(offset)` for prev/next navigation
-- [ ] Highlight today's date
-- [ ] Add click handlers on day cells
+- [x] Create `calendar/calendar.js`
+- [x] Render 7-column grid with day-of-week headers (Sun-Sat)
+- [x] Render day cells for the month with padding for empty cells
+- [x] Implement `navigateMonth(offset)` for prev/next navigation
+- [x] Highlight today's date
+- [x] Add click handlers on day cells
 - [ ] Commit
 
 **Acceptance Criteria:**
@@ -57,12 +56,12 @@
 ---
 
 ## Step 4: localStorage Storage Layer
-- [ ] Create `storage/storage.js`
-- [ ] Implement `getEvents()` - reads and parses localStorage
-- [ ] Implement `saveEvent(event)` - adds/updates event
-- [ ] Implement `deleteEvent(date, eventId)` - removes event by ID
-- [ ] Implement `getAllEventsForDate(date)` - returns events for a date
-- [ ] Add try/catch on JSON parse for corrupted data
+- [x] Create `storage/storage.js`
+- [x] Implement `getEvents()` - reads and parses localStorage
+- [x] Implement `saveEvent(event)` - adds/updates event
+- [x] Implement `deleteEvent(date, eventId)` - removes event by ID
+- [x] Implement `getAllEventsForDate(date)` - returns events for a date
+- [x] Add try/catch on JSON parse for corrupted data
 - [ ] Commit
 
 **Acceptance Criteria:**
@@ -74,13 +73,13 @@
 ---
 
 ## Step 5: Form Validation
-- [ ] Create `validation/validation.js`
-- [ ] Implement `validateEvent(data)` returning `{ valid, errors[] }`
-- [ ] Title required, max 100 characters
-- [ ] Date required, must be valid `YYYY-MM-DD`
-- [ ] Time optional, must be `HH:MM` if provided
-- [ ] Description optional, max 500 characters
-- [ ] Implement `sanitizeInput(str)` - escapes HTML entities
+- [x] Create `validation/validation.js`
+- [x] Implement `validateEvent(data)` returning `{ valid, errors[] }`
+- [x] Title required, max 100 characters
+- [x] Date required, must be valid `YYYY-MM-DD`
+- [x] Time optional, must be `HH:MM` if provided
+- [x] Description optional, max 500 characters
+- [x] Implement `sanitizeInput(str)` - escapes HTML entities
 - [ ] Commit
 
 **Acceptance Criteria:**
@@ -92,13 +91,13 @@
 ---
 
 ## Step 6: Event Modal UI
-- [ ] Create `modal/modal.js`
-- [ ] Implement `openModal(date, existingEvent?)` - shows modal, pre-fills fields
-- [ ] Implement `closeModal()` - hides modal, clears form
-- [ ] Save handler: validate -> store -> re-render -> close
-- [ ] Delete handler: confirm -> remove -> re-render -> close
-- [ ] Close on Escape key, backdrop click, Cancel button
-- [ ] Show Delete button only in edit mode
+- [x] Create `modal/modal.js`
+- [x] Implement `openModal(date, existingEvent?)` - shows modal, pre-fills fields
+- [x] Implement `closeModal()` - hides modal, clears form
+- [x] Save handler: validate -> store -> re-render -> close
+- [x] Delete handler: confirm -> remove -> re-render -> close
+- [x] Close on Escape key, backdrop click, Cancel button
+- [x] Show Delete button only in edit mode
 - [ ] Commit
 
 **Acceptance Criteria:**
@@ -111,10 +110,10 @@
 ---
 
 ## Step 7: Event Display on Calendar Grid
-- [ ] Query storage for events in visible month after rendering
-- [ ] Show event titles (truncated) on day cells
-- [ ] Show "+N more" label when many events on one day
-- [ ] Click event indicator to open edit modal
+- [x] Query storage for events in visible month after rendering
+- [x] Show event titles (truncated) on day cells
+- [x] Show "+N more" label when many events on one day
+- [x] Click event indicator to open edit modal
 - [ ] Commit
 
 **Acceptance Criteria:**
@@ -126,11 +125,11 @@
 ---
 
 ## Step 8: Responsive Design Polish
-- [ ] Desktop: full event titles in grid
-- [ ] Tablet: shorter titles
-- [ ] Mobile: compact view with dots/minimal indicators
-- [ ] Modal full-screen on mobile, centered overlay on desktop
-- [ ] Touch-friendly tap targets (min 44px)
+- [x] Desktop: full event titles in grid
+- [x] Tablet: shorter titles
+- [x] Mobile: compact view with dots/minimal indicators
+- [x] Modal full-screen on mobile, centered overlay on desktop
+- [x] Touch-friendly tap targets (min 44px)
 - [ ] Commit
 
 **Acceptance Criteria:**
