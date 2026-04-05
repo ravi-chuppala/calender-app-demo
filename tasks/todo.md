@@ -141,13 +141,13 @@
 ---
 
 ## Step 9: README.md + Documentation
-- [ ] Write project overview
-- [ ] Document architecture and module interaction
-- [ ] Add directory structure explanation
-- [ ] Include how-to-run instructions
-- [ ] Document design decisions and patterns used
-- [ ] Add review section to this todo.md summarizing all changes
-- [ ] Final commit
+- [x] Write project overview
+- [x] Document architecture and module interaction
+- [x] Add directory structure explanation
+- [x] Include how-to-run instructions
+- [x] Document design decisions and patterns used
+- [x] Add review section to this todo.md summarizing all changes
+- [x] Final commit
 
 **Acceptance Criteria:**
 - README covers architecture, design, how to run
@@ -157,4 +157,35 @@
 ---
 
 ## Review
-*(To be filled after all steps are complete)*
+
+### Summary of Changes
+
+Built a complete calendar app with month view using vanilla HTML/CSS/JavaScript (no frameworks, no build tools).
+
+**Files created (9 files, ~1000 lines):**
+
+| File | Purpose |
+|------|---------|
+| `index.html` | Single entry point with semantic HTML structure, modal form, ES module imports |
+| `css/styles.css` | CSS Grid layout, modal styling, 3 responsive breakpoints (desktop/tablet/mobile) |
+| `utils/date-utils.js` | Pure functions: `getMonthData`, `formatDate`, `parseDate`, `getToday` |
+| `calendar/calendar.js` | Month grid rendering, prev/next navigation, today highlight, event indicators |
+| `storage/storage.js` | localStorage CRUD with JSON serialization, corruption handling, date-based keying |
+| `validation/validation.js` | `validateEvent` (required fields, format checks), `sanitizeInput` (XSS prevention) |
+| `modal/modal.js` | Add/edit modal with form handling, keyboard close, backdrop close, delete confirmation |
+| `events/events.js` | App orchestrator wiring calendar callbacks to modal and re-render on save |
+| `README.md` | Architecture docs, module diagrams, data flow, security measures, how to run |
+
+**Architecture highlights:**
+- Orchestrator pattern (`events.js`) avoids circular dependencies between calendar and modal
+- All user input sanitized via HTML entity escaping before storage and DOM rendering
+- `textContent` used instead of `innerHTML` for user data to prevent XSS
+- `try/catch` on localStorage reads for graceful corruption handling
+- Responsive CSS with mobile-first touch targets (44px minimum)
+
+**Security review passed:**
+- No sensitive data in frontend
+- XSS payloads neutralized by `sanitizeInput()`
+- No `innerHTML` with unsanitized user data
+- Input length limits enforced (title: 100, description: 500)
+- Validation error messages are static strings (not user-controlled)
